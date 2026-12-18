@@ -1,0 +1,81 @@
+# SISTEM PEMBAYARAN PARKIR
+
+class PembayaranError(Exception):
+    pass
+
+tarif = {
+    "Motor": 3000,
+    "Mobil": 5000
+}
+
+transaksi = [
+    {
+        "kendaraan": "Motor",
+        "lama": 2,
+        "uang": 5000
+    },
+    {
+        "kendaraan": "Mobil",
+        "lama": 3,
+        "uang": 10000
+    },
+    {
+        "kendaraan": "Motor",
+        "lama": 4,
+        "uang": 20000
+    }
+]
+
+print("=== SISTEM PEMBAYARAN PARKIR ===")
+print("Tarif Motor: Rp 3,000/jam")
+print("Tarif Mobil: Rp 5,000/jam")
+
+for data in transaksi:
+
+    print("\n--- Mulai Transaksi ---")
+
+    try:
+        kendaraan = data["kendaraan"]
+        lama = data["lama"]
+        uang = data["uang"]
+
+        print("Jenis kendaraan :", kendaraan)
+        print("Lama parkir     :", lama, "jam")
+
+        if kendaraan not in tarif:
+            raise ValueError("Jenis kendaraan tidak tersedia!")
+
+        if not isinstance(lama, int) or lama <= 0:
+            raise ValueError("Lama parkir tidak valid!")
+
+        total = tarif[kendaraan] * lama
+
+        print("Total biaya parkir: Rp {:,}".format(total))
+        print("Uang pembayaran  : Rp {:,}".format(uang))
+
+        if uang < total:
+            raise PembayaranError(
+                "Uang pembayaran kurang dari total biaya parkir!"
+            )
+
+        kembalian = uang - total
+
+        print("\n=== TRANSAKSI PARKIR BERHASIL ===")
+        print("Kendaraan : ", kendaraan)
+        print("Durasi    : ", lama, "jam")
+        print("Total     : Rp {:,}".format(total))
+        print("Kembalian : Rp {:,}".format(kembalian))
+
+    except PembayaranError as e:
+        print("[ERROR PEMBAYARAN]", e)
+
+    except ValueError as e:
+        print("[ERROR DATA]", e)
+
+    except Exception as e:
+        print("[ERROR]", e)
+
+    finally:
+        print("Proses pengecekan transaksi selesai.")
+
+print("\n=== PROGRAM PARKIR SELESAI ===")
