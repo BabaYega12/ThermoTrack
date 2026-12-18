@@ -1,6 +1,0 @@
-B 1234 ABC,Toyota Avanza,2022,Hitam
-B 5678 DEF,Honda Brio,2021,Merah
-D 9012 GHI,Mitsubishi Xpander,2023,Putih
-B 7890 MNO,Honda Vario,2022,Hitam
-D 3344 STU,Toyota Innova,2021,Putih
-F 5566 VWX,Honda Beat,2024,Merah
